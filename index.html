@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Mohsin Yahya - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        .bg-custom-black { background-color: #010001; }
+        .bg-custom-dark-teal { background-color: #133336; }
+        .bg-custom-teal-mid { background-color: #285F6B; }
+        .text-custom-teal-light { color: #367D8A; }
+        .border-custom-teal { border-color: #285F6B; }
+
+        /* Navigation Glow */
+        .nav-link { transition: all 0.3s ease; }
+        .dark .nav-link:hover, .dark .nav-link.active {
+            color: #367D8A;
+            text-shadow: 0 0 10px rgba(54, 125, 138, 0.9), 0 0 20px rgba(40, 95, 107, 0.6);
+        }
+        .light .nav-link:hover, .light .nav-link.active, .nav-link:hover, .nav-link.active {
+            color: #285F6B;
+            text-shadow: 0 0 10px rgba(40, 95, 107, 0.4), 0 0 20px rgba(40, 95, 107, 0.2);
+        }
+
+        /* Question Glow Effect */
+        .faq-btn {
+            transition: all 0.3s ease;
+        }
+        .faq-btn:hover {
+            color: #ffffff;
+            background-color: rgba(40, 95, 107, 0.6);
+            box-shadow: 0 0 15px rgba(54, 125, 138, 0.7), 0 0 30px rgba(40, 95, 107, 0.4);
+            transform: translateX(4px);
+        }
+
+        /* Seamless Infinite Scroll Animations */
+        @keyframes scrollDown {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        @keyframes scrollUp {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0); }
+        }
+        
+        .animate-scroll-down {
+            animation: scrollDown linear infinite;
+        }
+
+        .animate-scroll-up {
+            animation: scrollUp linear infinite;
+        }
+
+        .speed-slow { animation-duration: 20s; }
+        .speed-medium { animation-duration: 15s; }
+        .speed-fast { animation-duration: 12s; }
+    </style>
+</head>
+<body class="bg-custom-black text-white transition-colors duration-300" id="body-tag">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-custom-dark-teal/80 border-b border-[#285F6B]/40 transition-colors duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-xl font-bold tracking-wider nav-link">
+                    Mohsin Yahya
+                </a>
+                <div class="hidden sm:flex items-center space-x-3 text-sm">
+                    <a href="https://github.com/mohsinyahyagarrison-crypto" target="_blank" class="text-slate-300 hover:text-[#367D8A] transition-colors" aria-label="GitHub">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mohsin-yahya/" target="_blank" class="text-slate-300 hover:text-[#367D8A] transition-colors" aria-label="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="nav-link active" data-target="about">About</a>
+                <a href="#skills" class="nav-link" data-target="skills">Skills</a>
+                <a href="#projects" class="nav-link" data-target="projects">Projects</a>
+                <a href="#certifications" class="nav-link" data-target="certifications">Certifications</a>
+                <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+            </nav>
+            <button onclick="toggleTheme()" class="p-2 rounded-full bg-custom-dark-teal text-white hover:ring-2 hover:ring-[#367D8A] transition-all focus:outline-none" aria-label="Toggle Theme">
+                <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+                <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 px-6 max-w-7xl mx-auto">
+        
+        <!-- ABOUT SECTION -->
+        <section id="about" class="min-h-[90vh] flex flex-col md:flex-row items-center justify-between gap-12 py-12">
+            
+            <!-- Text Content -->
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-5xl font-extrabold tracking-tight">Software Engineering Student, AI Developer & Systems Creator</h1>
+                <p class="desc-text text-slate-300 text-lg leading-relaxed">
+                    Hello! I'm Muhammad Mohsin Yahya, a passionate Software Engineering student at the University of Management and Technology (UMT). 
+                    My expertise lies in Python, Data Structures & Algorithms (DSA), and AI Engineering, with hands-on experience in LLM fine-tuning (LoRA) and fast AI-assisted prototyping.
+                </p>
+                <p class="desc-text text-slate-300 text-lg leading-relaxed">
+                    I enjoy translating complex business requirements into clean UML designs and building full-stack applications. Welcome to my digital portfolio.
+                </p>
+            </div>
+
+            <!-- Seamless Infinite Scroll Gallery -->
+            <div class="md:w-1/2 h-[60vh] md:h-[75vh] overflow-hidden relative flex gap-4 lg:gap-6 mask-image-gradient">
+                
+                <!-- Column 1 (Scrolls Down) -->
+                <div class="w-1/3 flex flex-col gap-4 animate-scroll-down speed-slow">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                </div>
+
+                <!-- Column 2 (Scrolls Up - Offset Speed) -->
+                <div class="w-1/3 flex flex-col gap-4 animate-scroll-up speed-fast">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                </div>
+
+                <!-- Column 3 (Scrolls Down - Medium Speed) -->
+                <div class="w-1/3 flex flex-col gap-4 animate-scroll-down speed-medium">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 2.png" alt="Mohsin hero 2" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="passport picture.png" alt="Passport picture" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 1.jpeg" alt="Mohsin hero 1" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                    <img src="mohsin hero image 3.png" alt="Mohsin hero 3" class="w-full h-48 object-cover rounded-2xl shadow-lg border-2 border-[#285F6B]/40">
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="min-h-[80vh] flex flex-col justify-center py-20 border-t border-slate-800">
+            <h2 class="text-4xl font-bold mb-10 text-custom-teal-light">Technical Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- AI & Machine Learning -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300">
+                    <h3 class="text-xl font-bold mb-4 text-[#367D8A]">AI & Machine Learning</h3>
+                    <ul class="space-y-2 desc-text text-slate-300">
+                        <li>• Brain-Computer Interface (BCI)</li>
+                        <li>• LLM Fine-Tuning (LoRA)</li>
+                        <li>• Model Optimization</li>
+                        <li>• Prompt Engineering</li>
+                    </ul>
+                </div>
+                <!-- Web Development & Tools -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300">
+                    <h3 class="text-xl font-bold mb-4 text-[#367D8A]">Web & Development Stack</h3>
+                    <ul class="space-y-2 desc-text text-slate-300">
+                        <li>• React & Node.js</li>
+                        <li>• Tailwind CSS & Streamlit</li>
+                        <li>• WebRTC & Socket.io</li>
+                        <li>• GSAP Animations</li>
+                    </ul>
+                </div>
+                <!-- Core & Backend -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300">
+                    <h3 class="text-xl font-bold mb-4 text-[#367D8A]">Core & Backend</h3>
+                    <ul class="space-y-2 desc-text text-slate-300">
+                        <li>• Python & C++</li>
+                        <li>• Data Structures & Algorithms (DSA)</li>
+                        <li>• Fernet Cryptography & SQLite3</li>
+                        <li>• Git & Agile Methodologies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="min-h-[80vh] flex flex-col justify-center py-20 border-t border-slate-800">
+            <h2 class="text-4xl font-bold mb-10 text-custom-teal-light">Technical Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: CodeBot -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">CodeBot</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            A Python-based interactive development utility designed to assist with code navigation and automated workflows.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Python</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Nauman Law Associates -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Nauman Law Associates</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Professional production web platform built for <a href="https://naumanlawassociates.com" target="_blank" class="text-custom-teal-light underline hover:text-white transition-colors">naumanlawassociates.com</a> showcasing legal practices and layouts.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Web</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Admin Cyber-Vault -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Admin Cyber-Vault</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Encrypted credential storage system using Fernet symmetric encryption, PBKDF2-HMAC-SHA256 key derivation with per-install salting, and custom SQLite re-indexing logic.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Python</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Streamlit</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Cryptography</span>
+                    </div>
+                </div>
+
+                <!-- Project 4: Cinema Management System -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Cinema Management System</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Designed UML class diagrams to model inheritance and polymorphism hierarchies for ticket booking and age verification logic.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">C++</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">OOP</span>
+                    </div>
+                </div>
+
+                <!-- Project 5: MyShare -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">MyShare</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Cross-platform mobile app for local network file distribution with live node mapping, permissioned image selection, and interactive network topology UI.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">React Native</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Project 6: Student Performance Portal -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Student Performance Portal</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Streamlit web app with admin authentication for managing student academic records, automatic score/percentage calculations, and searchable SQLite tables.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Streamlit</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Pandas</span>
+                    </div>
+                </div>
+
+                <!-- Project 7: Flux — Decentralized Microblogging -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Flux Microblogging</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Decentralized social streaming platform featuring a 3D particle canvas backdrop, custom authentication card with CSS perspective, and a 3-column dashboard layout.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">JavaScript</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">HTML5 Canvas</span>
+                    </div>
+                </div>
+
+                <!-- Project 8: Brain-Box AI -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-[#367D8A]">Brain-Box AI</h3>
+                        <p class="desc-text text-slate-300 mb-4 leading-relaxed text-sm">
+                            Self-evolving knowledge management system built with Python and SQLite that learns dynamically through direct user feedback loops and persistent storage.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#285F6B]/20">
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">Python</span>
+                        <span class="px-2.5 py-1 text-xs rounded-full bg-[#285F6B]/30 text-custom-teal-light font-medium">SQLite</span>
+                    </div>
+                </div>
+
+                <!-- Extra Projects Card (17+ More on GitHub) -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-center items-center text-center group hover:border-[#367D8A] transition-all">
+                    <div class="w-16 h-16 rounded-full bg-[#285F6B]/30 flex items-center justify-center mb-4 text-[#367D8A] group-hover:scale-110 transition-transform shadow-lg border border-[#367D8A]/50">
+                        <span class="text-xl font-bold">17+</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-[#367D8A]">More Projects</h3>
+                    <p class="desc-text text-slate-300 mb-4 text-sm">
+                        Explore security vaults, web applications, and utility scripts across my repositories.
+                    </p>
+                    <a href="https://github.com/mohsinyahyagarrison-crypto" target="_blank" class="px-4 py-2 text-xs font-semibold rounded-full bg-[#285F6B] text-white hover:bg-[#367D8A] transition-colors">
+                        View GitHub &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS SECTION -->
+        <section id="certifications" class="min-h-[80vh] flex flex-col justify-center py-20 border-t border-slate-800">
+            <h2 class="text-4xl font-bold mb-10 text-custom-teal-light">Certifications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Cert 1: BCI Masterclass -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Brain-Computer Interface (BCI) Masterclass</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">Udemy</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="BCI.png" alt="Brain-Computer Interface (BCI) Masterclass Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 2: Python 3 Programming -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Learn to Code in Python 3: Programming Beginner to Advanced</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">Udemy</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="python 3 course.png" alt="Learn to Code in Python 3 Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 3: C++ Training Crash Course -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">C++ Training Crash Course for C++ Beginners</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">Udemy</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="c++.png" alt="C++ Training Crash Course Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 4: ICT Python Development -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Python Development Training (24 Hours)</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">ICT Trainings</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="ict python.png" alt="ICT Python Development Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 5: LUMS Winter School -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Winter School Program</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">LUMS (Dec 19 - Dec 31, 2022)</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="winter school.jpeg" alt="LUMS Winter School Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 6: Authentic Leadership -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Authentic Leadership</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">Udemy</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="authentic leadership.png" alt="Authentic Leadership Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <!-- Cert 7: Intentional Leadership -->
+                <div class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2 text-[#367D8A]">Intentional Leadership</h3>
+                        <p class="desc-text text-slate-300 text-sm mb-3">Udemy</p>
+                    </div>
+                    <div class="w-full h-36 rounded-xl overflow-hidden border border-[#285F6B]/40 bg-black/40">
+                        <img src="intentional leadership.png" alt="Intentional Leadership Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="min-h-[60vh] flex flex-col justify-center py-20 border-t border-slate-800">
+            <h2 class="text-4xl font-bold mb-6 text-custom-teal-light">Get in Touch</h2>
+            <p class="desc-text text-slate-300 mb-10 max-w-xl text-lg">
+                Have a project in mind, a question about my work, or want to connect? Feel free to reach out via LinkedIn, WhatsApp, or Email.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+                <!-- LinkedIn Card -->
+                <a href="https://www.linkedin.com/in/mohsin-yahya/" target="_blank" class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-all duration-300 flex items-center gap-4 group hover:border-[#367D8A]">
+                    <div class="w-12 h-12 rounded-xl bg-[#285F6B]/30 flex items-center justify-center text-[#367D8A] group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-[#367D8A] group-hover:text-white transition-colors">LinkedIn</h3>
+                        <p class="desc-text text-slate-300 text-sm">Connect professionally</p>
+                    </div>
+                </a>
+
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/923219417558" target="_blank" class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-all duration-300 flex items-center gap-4 group hover:border-[#367D8A]">
+                    <div class="w-12 h-12 rounded-xl bg-[#285F6B]/30 flex items-center justify-center text-[#367D8A] group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-[#367D8A] group-hover:text-white transition-colors">WhatsApp</h3>
+                        <p class="desc-text text-slate-300 text-sm">03219417558</p>
+                    </div>
+                </a>
+
+                <!-- Email Card -->
+                <a href="mailto:mohsin.yahyagarrison@gmail.com" class="skill-card bg-custom-dark-teal/40 p-6 rounded-2xl border border-[#285F6B]/30 transition-all duration-300 flex items-center gap-4 group hover:border-[#367D8A]">
+                    <div class="w-12 h-12 rounded-xl bg-[#285F6B]/30 flex items-center justify-center text-[#367D8A] group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h3 class="text-lg font-bold text-[#367D8A] group-hover:text-white transition-colors">Email</h3>
+                        <p class="desc-text text-slate-300 text-sm truncate">mohsin.yahyagarrison@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-custom-dark-teal py-10 mt-20 border-t border-[#285F6B]/40 text-center">
+        <p class="text-slate-400">&copy; 2026 Muhammad Mohsin Yahya. Built with code and coffee.</p>
+    </footer>
+
+    <!-- Chat Widget Container -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50 font-sans">
+        
+        <!-- Floating Toggle Button -->
+        <button id="chat-toggle-btn" onclick="toggleChat()" class="w-14 h-14 rounded-full bg-[#285F6B] text-white flex items-center justify-center shadow-2xl hover:bg-[#367D8A] hover:scale-105 transition-all duration-300 focus:outline-none border border-[#367D8A]/50">
+            <svg id="chat-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+            </svg>
+            <svg id="chat-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Chat Box Window (Compact Size & Screen-Fit) -->
+        <div id="chat-window" class="absolute bottom-20 right-0 w-72 sm:w-80 h-[420px] bg-[#133336]/95 backdrop-blur-md rounded-2xl border border-[#285F6B]/40 shadow-2xl flex flex-col overflow-hidden hidden transition-all duration-300 transform scale-95 opacity-0">
+            
+            <!-- Chat Header -->
+            <div class="p-3 bg-[#285F6B]/30 border-b border-[#285F6B]/30 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <div>
+                        <h3 class="text-xs font-bold text-white">Mohsin's Assistant</h3>
+                        <p class="text-[10px] text-slate-300">Click any question below</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Chat Body / Messages Area -->
+            <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2 text-xs flex flex-col">
+                <!-- Bot Welcome Message with Detailed Numbered List -->
+                <div class="flex items-start">
+                    <div class="bg-[#285F6B]/40 border border-[#285F6B]/40 text-slate-200 p-2.5 rounded-xl rounded-tl-none max-w-[95%] leading-relaxed shadow-sm space-y-2">
+                        <p class="font-semibold text-cyan-200">Hello! 👋 Explore portfolio details:</p>
+                        <div class="space-y-1.5 pt-1 text-[11px]">
+                            <button onclick="sendPreset('1. Who is Muhammad Mohsin Yahya?', 'Muhammad Mohsin Yahya is a Software Engineering student at the University of Management and Technology (UMT), an AI developer, and a systems creator specializing in Python, DSA, and LLM fine-tuning.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                1. Who is Muhammad Mohsin Yahya?
+                            </button>
+                            <button onclick="sendPreset('2. What is Mohsin\'s current educational institution and degree?', 'He is pursuing a degree in Software Engineering at the University of Management and Technology (UMT).')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                2. What is Mohsin's current educational institution and degree?
+                            </button>
+                            <button onclick="sendPreset('3. What are Mohsin\'s primary technical skills?', 'His core skills include Python, C++, Data Structures & Algorithms (DSA), AI/ML fine-tuning (LoRA), React, Tailwind CSS, WebRTC, Socket.io, and Fernet Cryptography.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                3. What are Mohsin's primary technical skills?
+                            </button>
+                            <button onclick="sendPreset('4. What kind of AI and Machine Learning work does he focus on?', 'He specializes in Brain-Computer Interfaces (BCI), LLM model fine-tuning using LoRA, model optimization, prompt engineering, and building self-evolving AI systems like Brain-Box AI.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                4. What kind of AI and Machine Learning work does he focus on?
+                            </button>
+                            <button onclick="sendPreset('5. What are his top highlighted technical projects?', 'Top projects include Admin Cyber-Vault, CodeBot, Nauman Law Associates platform, Cinema Management System, MyShare, Student Performance Portal, and Flux Microblogging.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                5. What are his top highlighted technical projects?
+                            </button>
+                            <button onclick="sendPreset('6. Tell me details about the Admin Cyber-Vault project', 'Admin Cyber-Vault is an encrypted credential storage system using Fernet symmetric encryption, PBKDF2-HMAC-SHA256 key derivation with per-install salting, and custom SQLite re-indexing logic.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                6. Tell me details about the Admin Cyber-Vault project
+                            </button>
+                            <button onclick="sendPreset('7. What is the Nauman Law Associates project?', 'It is a professional production web platform built for naumanlawassociates.com showcasing legal practices, clean layouts, and modern web styling.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                7. What is the Nauman Law Associates project?
+                            </button>
+                            <button onclick="sendPreset('8. How does the Cinema Management System work?', 'It is a C++ Object-Oriented Programming project where Mohsin designed UML class diagrams to model inheritance and polymorphism hierarchies for ticket booking and age verification logic.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                8. How does the Cinema Management System work?
+                            </button>
+                            <button onclick="sendPreset('9. What is MyShare used for?', 'MyShare is a cross-platform mobile app built with React Native and TypeScript for local network file distribution with live node mapping and network topology UI.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                9. What is MyShare used for?
+                            </button>
+                            <button onclick="sendPreset('10. What is Flux Microblogging?', 'Flux is a decentralized social streaming platform featuring a 3D particle canvas backdrop, custom authentication card with CSS perspective, and a 3-column dashboard layout.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                10. What is Flux Microblogging?
+                            </button>
+                            <button onclick="sendPreset('11. How many total projects does Mohsin have?', 'He has built over 17+ total projects spanning security vaults, web applications, and utility scripts available on his GitHub repository.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                11. How many total projects does Mohsin have?
+                            </button>
+                            <button onclick="sendPreset('12. What certifications does Mohsin hold?', 'His certifications include Brain-Computer Interface (BCI) Masterclass, Python 3 Programming, C++ Training Crash Course, ICT Python Development, LUMS Winter School, Authentic Leadership, and Intentional Leadership.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                12. What certifications does Mohsin hold?
+                            </button>
+                            <button onclick="sendPreset('13. Tell me about his BCI Masterclass certification', 'He completed the Brain-Computer Interface (BCI) Masterclass certification via Udemy to build expertise in neuro-technology and neural signal decoding.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                13. Tell me about his BCI Masterclass certification
+                            </button>
+                            <button onclick="sendPreset('14. What did he learn at the LUMS Winter School?', 'He completed the LUMS Winter School Program from December 19 to December 31, 2022, gaining academic enrichment and leadership exposure.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                14. What did he learn at the LUMS Winter School?
+                            </button>
+                            <button onclick="sendPreset('15. How can I contact or hire Mohsin?', 'You can reach out via email at mohsin.yahyagarrison@gmail.com, WhatsApp at 03219417558, or through his LinkedIn profile.')" class="faq-btn block w-full text-left text-cyan-100 bg-black/30 p-2 rounded-lg border border-[#285F6B]/40">
+                                15. How can I contact or hire Mohsin?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const bodyTag = document.getElementById('body-tag');
+        const navbar = document.getElementById('navbar');
+        const descTexts = document.querySelectorAll('.desc-text');
+        const skillCards = document.querySelectorAll('.skill-card');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function setTheme(isDark) {
+            if (!isDark) {
+                bodyTag.classList.remove('dark', 'bg-custom-black', 'text-white');
+                bodyTag.classList.add('light', 'bg-slate-50', 'text-slate-950');
+                navbar.classList.remove('bg-custom-dark-teal/80', 'border-[#285F6B]/40');
+                navbar.classList.add('bg-white/80', 'border-slate-300');
+                descTexts.forEach(el => el.classList.replace('text-slate-300', 'text-slate-700'));
+                skillCards.forEach(card => {
+                    card.classList.remove('bg-custom-dark-teal/40', 'border-[#285F6B]/30');
+                    card.classList.add('bg-slate-200/70', 'border-slate-300');
+                });
+                localStorage.setItem('theme', 'light');
+            } else {
+                bodyTag.classList.add('dark', 'bg-custom-black', 'text-white');
+                bodyTag.classList.remove('light', 'bg-slate-50', 'text-slate-950');
+                navbar.classList.add('bg-custom-dark-teal/80', 'border-[#285F6B]/40');
+                navbar.classList.remove('bg-white/80', 'border-slate-300');
+                descTexts.forEach(el => el.classList.replace('text-slate-700', 'text-slate-300'));
+                skillCards.forEach(card => {
+                    card.classList.remove('bg-slate-200/70', 'border-slate-300');
+                    card.classList.add('bg-custom-dark-teal/40', 'border-[#285F6B]/30');
+                });
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function toggleTheme() {
+            setTheme(!bodyTag.classList.contains('dark'));
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        setTheme(savedTheme !== 'light');
+
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-target') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Chat Widget Script
+        const chatWindow = document.getElementById('chat-window');
+        const chatIconOpen = document.getElementById('chat-icon-open');
+        const chatIconClose = document.getElementById('chat-icon-close');
+        const chatMessages = document.getElementById('chat-messages');
+
+        let isOpen = false;
+
+        function toggleChat() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                chatWindow.classList.remove('hidden');
+                setTimeout(() => {
+                    chatWindow.classList.remove('scale-95', 'opacity-0');
+                    chatWindow.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                chatIconOpen.classList.add('hidden');
+                chatIconClose.classList.add('block');
+                chatIconClose.classList.remove('hidden');
+            } else {
+                chatWindow.classList.remove('scale-100', 'opacity-100');
+                chatWindow.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    chatWindow.classList.add('hidden');
+                }, 300);
+                chatIconClose.classList.add('hidden');
+                chatIconOpen.classList.remove('hidden');
+                chatIconOpen.classList.add('block');
+            }
+        }
+
+        function sendPreset(questionText, answerText) {
+            // Append User Question
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'flex justify-end';
+            userMsgDiv.innerHTML = `<div class="bg-[#367D8A] text-white px-3 py-2 rounded-xl rounded-tr-none max-w-[85%] leading-relaxed shadow-sm">${escapeHtml(questionText)}</div>`;
+            chatMessages.appendChild(userMsgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Append Preset Answer
+            setTimeout(() => {
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = 'flex items-start';
+                botMsgDiv.innerHTML = `<div class="bg-[#285F6B]/40 border border-[#285F6B]/40 text-slate-200 px-3 py-2 rounded-xl rounded-tl-none max-w-[85%] leading-relaxed shadow-sm">${escapeHtml(answerText)}</div>`;
+                chatMessages.appendChild(botMsgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 300);
+        }
+
+        function escapeHtml(string) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return string.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+
+    <!-- Extra CSS for mask gradient -->
+    <style>
+        .mask-image-gradient {
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
+    </style>
+</body>
+</html>
